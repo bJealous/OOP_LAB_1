@@ -2,38 +2,40 @@
 
 #include <iostream>
 
+using namespace std;
+
 STUDENT::STUDENT()
     : surname(""), name(""), birthDay(0), birthMonth(0), birthYear(0), grades(nullptr), gradeCount(0)
 {
-    std::cout << "Object " << this << ": default constructor STUDENT().\n";
+    cout << "Object " << this << ": default constructor STUDENT().\n";
 }
 
-STUDENT::STUDENT(const std::string& surname, const std::string& name, int birthDay, int birthMonth, int birthYear, const int* grades, int gradeCount)
+STUDENT::STUDENT(const string& surname, const string& name, int birthDay, int birthMonth, int birthYear, const int* grades, int gradeCount)
     : surname(surname), name(name), birthDay(birthDay), birthMonth(birthMonth), birthYear(birthYear), grades(nullptr), gradeCount(0)
 {
     setGrades(grades, gradeCount);
-    std::cout << "Object " << this << ": constructor STUDENT(parameters).\n";
+    cout << "Object " << this << ": constructor STUDENT(parameters).\n";
 }
 
 STUDENT::STUDENT(const STUDENT& other)
     : surname(other.surname), name(other.name), birthDay(other.birthDay), birthMonth(other.birthMonth), birthYear(other.birthYear), grades(nullptr), gradeCount(0)
 {
     setGrades(other.grades, other.gradeCount);
-    std::cout << "Object " << this << ": copy constructor STUDENT(const STUDENT&) from object " << &other << ".\n";
+    cout << "Object " << this << ": copy constructor STUDENT(const STUDENT&) from object " << &other << ".\n";
 }
 
 STUDENT::~STUDENT()
 {
-    std::cout << "Object " << this << ": destructor ~STUDENT().\n";
+    cout << "Object " << this << ": destructor ~STUDENT().\n";
     delete[] grades;
 }
 
-void STUDENT::setSurname(const std::string& surname)
+void STUDENT::setSurname(const string& surname)
 {
     this->surname = surname;
 }
 
-void STUDENT::setName(const std::string& name)
+void STUDENT::setName(const string& name)
 {
     this->name = name;
 }
@@ -63,12 +65,12 @@ void STUDENT::setGrades(const int* grades, int count)
     }
 }
 
-std::string STUDENT::getSurname() const
+string STUDENT::getSurname() const
 {
     return surname;
 }
 
-std::string STUDENT::getName() const
+string STUDENT::getName() const
 {
     return name;
 }
@@ -114,17 +116,17 @@ double STUDENT::getAverageGrade() const
 
 void STUDENT::input()
 {
-    std::cout << "Enter surname: ";
-    std::getline(std::cin >> std::ws, surname);
+    cout << "Enter surname: ";
+    getline(cin >> ws, surname);
 
-    std::cout << "Enter name: ";
-    std::getline(std::cin >> std::ws, name);
+    cout << "Enter name: ";
+    getline(cin >> ws, name);
 
-    std::cout << "Enter birth date (day month year): ";
-    std::cin >> birthDay >> birthMonth >> birthYear;
+    cout << "Enter birth date (day month year): ";
+    cin >> birthDay >> birthMonth >> birthYear;
 
-    std::cout << "Enter number of disciplines: ";
-    std::cin >> gradeCount;
+    cout << "Enter number of disciplines: ";
+    cin >> gradeCount;
 
     int* tempGrades = nullptr;
 
@@ -134,8 +136,8 @@ void STUDENT::input()
 
         for (int i = 0; i < gradeCount; ++i)
         {
-            std::cout << "Enter grade " << i + 1 << ": ";
-            std::cin >> tempGrades[i];
+            cout << "Enter grade " << i + 1 << ": ";
+            cin >> tempGrades[i];
         }
     }
 

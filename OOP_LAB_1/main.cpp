@@ -4,6 +4,8 @@
 #include <iomanip>
 #include <iostream>
 
+using namespace std;
+
 void printStudentRating(const STUDENT& student)
 {
     int day = 0;
@@ -12,24 +14,24 @@ void printStudentRating(const STUDENT& student)
 
     student.getBirthDate(day, month, year);
 
-    std::cout << student.getSurname() << " "
+    cout << student.getSurname() << " "
         << student.getName() << " "
         << day << "." << month << "." << year << " "
-        << std::fixed << std::setprecision(2) << student.getAverageGrade() << "\n";
+        << fixed << setprecision(2) << student.getAverageGrade() << "\n";
 }
 
 int main()
 {
     int groupSize = 0;
 
-    std::cout << "Enter number of students: ";
-    std::cin >> groupSize;
+    cout << "Enter number of students: ";
+    cin >> groupSize;
 
     STUDENT* GROUP = new STUDENT[groupSize];
 
     for (int i = 0; i < groupSize; ++i)
     {
-        std::cout << "\nStudent " << i + 1 << ":\n";
+        cout << "\nStudent " << i + 1 << ":\n";
         GROUP[i].input();
     }
 
@@ -37,7 +39,7 @@ int main()
     {
         STUDENT* studentPointer = &GROUP[0];
 
-        std::cout << "\nPointer to object:\n";
+        cout << "\nPointer to object:\n";
         printStudentRating(*studentPointer);
 
         int day = 0;
@@ -58,7 +60,7 @@ int main()
             }
         }
 
-        std::cout << "\nConstructor demonstration:\n";
+        cout << "\nConstructor demonstration:\n";
         STUDENT studentByParameters(
             studentPointer->getSurname(),
             studentPointer->getName(),
@@ -80,12 +82,12 @@ int main()
         order[i] = i;
     }
 
-    std::sort(order, order + groupSize, [GROUP](int left, int right)
+    sort(order, order + groupSize, [GROUP](int left, int right)
         {
             return GROUP[left].getAverageGrade() > GROUP[right].getAverageGrade();
         });
 
-    std::cout << "\nRating list:\n";
+    cout << "\nRating list:\n";
 
     for (int i = 0; i < groupSize; ++i)
     {

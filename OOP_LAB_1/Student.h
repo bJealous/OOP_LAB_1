@@ -3,11 +3,13 @@
 
 #include <string>
 
+using namespace std;
+
 class STUDENT
 {
 private:
-    std::string surname;
-    std::string name;
+    string surname;
+    string name;
     int birthDay;
     int birthMonth;
     int birthYear;
@@ -16,17 +18,17 @@ private:
 
 public:
     STUDENT();
-    STUDENT(const std::string& surname, const std::string& name, int birthDay, int birthMonth, int birthYear, const int* grades, int gradeCount);
+    STUDENT(const string& surname, const string& name, int birthDay, int birthMonth, int birthYear, const int* grades, int gradeCount);
     STUDENT(const STUDENT& other);
     ~STUDENT();
 
-    void setSurname(const std::string& surname);
-    void setName(const std::string& name);
+    void setSurname(const string& surname);
+    void setName(const string& name);
     void setBirthDate(int day, int month, int year);
     void setGrades(const int* grades, int count);
 
-    std::string getSurname() const;
-    std::string getName() const;
+    string getSurname() const;
+    string getName() const;
     void getBirthDate(int& day, int& month, int& year) const;
     int getGradeCount() const;
     int getGrade(int index) const;
